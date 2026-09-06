@@ -2,7 +2,7 @@
 ## Dictada por Román Sasyk, FIUBA
 
 ### Resumen de cada clase
-- Clase 1
+#### Clase 1
 
 En la primera clase discutimos algunos métodos de encriptación antiguos, como el cifrado de Cesar, el de Vigenere, cifrados por sustitución y nomenclador, el telegrama de Zimmermann, con un poco de su matemática, y marcamos algunas de sus debilidades, ya que en esos esquemas de encriptación se ven muchas de las problemáticas que siguen siendo actuales cuando se quiere enviar mensajes seguros, y sus distintas estrategias de ataque y análisis de frecuencia.
 Luego vimos el One Time Pad, con algo de su historia y usos, e intuitivamente vimos por qué es seguro si las llaves son elegidas al azar, pero técnicamente inviable.
@@ -16,7 +16,7 @@ Los temas históricos, junto con su matemática, están detalladamente explicado
 
 [Artículo sobre decriptación de mensajes de Mary Stuart](https://www.tandfonline.com/doi/epdf/10.1080/01611194.2022.2160677?needAccess=true)
 
-- Clase 2
+#### Clase 2
 
 En la clase 2 comenzamos explicando el funcionamiento de la máquina Enigma, 
 y especialmente vimos sus sus vulnerabilidades, algunas de diseño, y otras de ingeniería social. Mi opinión es que es útil tener presente estas vulnerabilidades, ya que variantes de ellas siguen siendo vigentes en situaciones concretas de hoy en día.
