@@ -47,3 +47,53 @@ Recomiendo fuertemente a quienes estén interesados profundamente en temas de cr
 
 El estilo/temática de las clases 2 y 3,(que  mencioné que serían diferentes al estilo general de lo que sigue en el curso), es el estilo del libro de Katz-Lindell, que es también el estilo de los cursos de criptografía teórica, como el del MIT o Stanford que les pasé en las referencias. Nosotros, en nuestro curso, seguiremos más bien el enfoque un poco menos profundo (en ese aspecto) de los libros de Knospe y Paar, y el enfoque más informal pero cercano a la realidad del libro de Aumasson. 
 
+#### Clase 4
+
+En la clase 4 de criptografía del miércoles 09/09, e comenzamos a ver teoría de números elemental. Por las dudas les menciono que a la Teoría de Números también se la llama Aritmética.
+
+Primero explicamos por qué es deseable que los esquemas de encriptación estén fundamentados en la matemática. Mencionamos que AES, varios stream ciphers de uso actual como Salsa, Cha-Cha y Trivium, los esquemas de llave pública como RSA, Diffie-Hellmann y criptografía de curvas elípticas y la criptografía post cuántica, están todos basados en hechos de teoría de números.
+
+Luego pasamos al pizarrón a explicar en detalle algoritmo de división, divisibilidad, números primos y que hay infinitos de ellos, máximo común divisor, algoritmo de Euclides extendido, y que el mcd(a:b)  es la menor combinación lineal a y b. Esto último es uno de los hechos fundamentales, super importante.
+El ritmo de la clase fue lento adrede, para que se vayan acostumbrando a ver demostraciones matemáticas e ir entendiendo los pasos lógicos que construyen una teoría. 
+
+Los temas de la clase de ayer se pueden ver de manera rápida (pero casi sin demostraciones) en el Capítulo 3.1 del libro de Knospe. Ese libro además va explicando los comandos en Sage para hacer este tipo de cuentas. SageMath es un programa open source, ideal para teoría de números computacional, de hecho es el programa que más usan quienes se dedican a este tema. El capítulo 0 del libro de Knospe tiene una introducción a Sage. 
+La otra referencia que les recomiendo para los temas de la clase 3 son el capítulo 1.2 y 1.4 del libro de Hoffstein et.al. Este es más detallado y da las demostraciones. Además es un libro que fue escrito para estudiantes de grado.
+Para ver estos temas en castellano, pero fuera del contexto de criptografía, pueden leer el capítulo 4 del libro de Krick que a veces se usa en los cursos de álgebra 1 de la Facultad de Ciencias Exactas de la UBA.
+https://cms.dm.uba.ar/depto/public/grado/fascgrado9.pdf
+Los temas de los capítulos 5 y 7 de ese libro también los veremos.
+
+#### Clase 5
+
+En clase volvimos a repasar el algoritmo de Euclides extendido. Esto nos da algunos de los hechos fundamentales de la teoría: cómo encontrar el MCD sin factorizar y cómo escribir
+
+( a : b ) = ka + lb.
+
+Vimos que ( a : b )  es la combinación lineal positiva más chica de a y b.
+
+Además, vimos que, si p es primo y p| ab , entonces  p | a o p | b.
+
+Luego pasamos a ver relaciones de equivalencia. Este tema está en el capítulo 1, definición 1.19, del libro de Knospe.
+
+Un ejemplo paradigmático de relación de equivalencia es el de los aeropuertos. Dos aeropuertos están relacionados si se puede viajar de uno a otro, quizá haciendo escalas. Esto es análogo a lo que ocurre en un grafo: dos nodos están relacionados si hay un camino que une uno con el otro. Las componentes conexas son, entonces, las clases de equivalencia.
+
+Vimos que toda relación de equivalencia da lugar a una partición, y viceversa.
+
+Luego definimos la relación de congruencia (módulo n) en  Z:
+
+a\equiv b (mod n)
+
+si n | ( a - b ).
+
+Los números {0,1,2,....,n-1} son representantes de las clases de equivalencia. El conjunto de estas clases de equivalencia se denota por Z/n Z.
+
+Luego vimos cómo operar en Z/nZ. Además, vimos que la clase de equivalencia de un número a está representada por r_n(a), es decir, por el resto de dividir a por n.
+
+Dijimos cómo sumar y cómo multiplicar. Al final del día, se trata de hacer las operaciones usuales de suma y producto y luego tomar el resto de dividir por n.
+
+Vimos que Z/nZ es un grupo abeliano (la suma es conmutativa, hay neutro, la operacion es asociativa y hay inverso aditivo).
+
+Por último, mencionamos que en Z/nZ, la tabla de multiplicar de un número "a" pasa por todo  Z/nZ si y solo si (a : n) = 1. Esto igual lo veremos con mucho detalle la próxima clase.
+
+Estos temas están presentado de manera resumida en los capítulos 3.2 3.3 y la primera parte del capítulo 4.1 del libro de Knospe. También están de manera más pausada y detallada en los capítulos 1.2, 1.3 y 1.4 del libro de Hoffstein, Pipher y Silverman.
+Acá adjunto el archivo pdf con la práctica 4, correspondiente a la clase del miércoles 16 de septiembre. (Los ejercicios 2 y 3 de la práctica 3 son también afines a los temas de la clase de ayer).
+
