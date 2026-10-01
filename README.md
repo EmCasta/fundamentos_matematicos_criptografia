@@ -5,10 +5,13 @@
 #### Clase 1
 
 En la primera clase discutimos algunos métodos de encriptación antiguos, como el cifrado de Cesar, el de Vigenere, cifrados por sustitución y nomenclador, el telegrama de Zimmermann, con un poco de su matemática, y marcamos algunas de sus debilidades, ya que en esos esquemas de encriptación se ven muchas de las problemáticas que siguen siendo actuales cuando se quiere enviar mensajes seguros, y sus distintas estrategias de ataque y análisis de frecuencia.
+
 Luego vimos el One Time Pad, con algo de su historia y usos, e intuitivamente vimos por qué es seguro si las llaves son elegidas al azar, pero técnicamente inviable.
+
 Mencionamos el principio de Kerchoff. Y los conceptos de integridad, autenticidad, no repudiabilidad.
 
 Algunos de los cifrados están mencionados en las páginas 1 a 10 del libro de Aumasson. También los capítulos 1.1 a 1.3 del libro de Paar son afines a cosas que vimos en la primera clase. 
+
 Los temas históricos se pueden leer en el libro de Singh, (que no es necesario leer).
 Los temas históricos, junto con su matemática, están detalladamente explicados en el libro de von zur Gathen, que vale la pena mirar. En particular en el capítulo C describe cómo es el análisis de frecuencia para atacar y descifrar el cifrado de Vigenere.
 
@@ -23,19 +26,27 @@ y especialmente vimos sus sus vulnerabilidades, algunas de diseño, y otras de i
 
 Luego pasamos a ver la definición teórica de los esquemas de encriptación, y explicamos como se modelan los cifrados de Vigenere y Cesar en la terminología moderna. 
 Luego vimos las definiciones y algunas de las demostraciones de los teoremas de Shannon: 
-1) que perfect secrecy es lo mismo que perfect indistinguishability,
- 2) Que el one time pad es perfectly secret (en menses de longitud fija!)
- 3) Que el tamaño del espacio de llaves debe ser igual o mayor que el espacio de mensajes para lograr perfect indistinguishability.
 
-Mencionamos por arriba la paradoja del cumpleaños, (veremos en detalle más adelante cuando estudiemos funciones de hash, pero a los efectos de la clase, lo que dijimos es que NO es lo mismo reusar una llave (a sabiendas), que circunstancialmente, azarosamente nos toque la misma llave nuevamente.
-Si lo pensábamos como que para elegir una llave metíamos todas las llaves en una bolsa y luego sin mirar sacábamos una llave, luego de usarla, debería volver a ponerse en la bolsa, en caso contrario, se filtra información, (por ejemplo, según el esquema, que tal llave, o tal ciphertex ya no puede volver a salir).
+1) que perfect secrecy es lo mismo que perfect indistinguishability,
+
+2) Que el one time pad es perfectly secret (en mensajes de longitud fija!)
+
+3) Que el tamaño del espacio de llaves debe ser igual o mayor que el espacio de mensajes para lograr perfect indistinguishability.
+
+Mencionamos por arriba la paradoja del cumpleaños, (veremos en detalle más adelante cuando estudiemos funciones de hash, pero a los efectos de la clase, lo que dijimos es que NO es lo mismo reusar una llave (a sabiendas), que circunstancialmente, azarosamente nos toque la misma llave nuevamente).
+
+Si lo pensábamos como que para elegir una llave metíamos todas las llaves en una bolsa y luego sin mirar sacábamos una llave, luego de usarla, debería volver a ponerse en la bolsa, en caso contrario, se filtra información, (por ejemplo, según el esquema, que tal llave, o tal ciphertext ya no puede volver a salir).
 
 Mencionamos que los teoremas de Shannon no tienen en cuenta la capacidad computacional del adversario. Que desde 1980, las definiciones de seguridad tienen en cuenta el poder de computo del adversario y el tiempo disponible para realizar el ataque. Volveremos informalmente varias veces sobre este punto, pero ya pueden leer una primera aproximación del capitulo 2.3 de Knospe. Con más detalle y variantes prácticas está en capítulo 3 del libro de Aumasson.
 
-Luego mencionamos modelos de ataque. De caja ciega (black box models)
+Luego mencionamos modelos de ataque. De caja ciega (black box models):
+
 a) COA 
+
 b) KPA
-3) CPA
+
+c) CPA
+
 d) CCA
 
 En la clase 3 del miércoles 2/09, suspendida por el paro, hubiéramos mencionado los modelos de caja gris, que son los que operan con el esquema al nivel de dispositivo, como por ejemplo alterar el chip, escuchar el ruido del microprocesador, etc. (esto se puede leer en el capítulo 1 del libro de Aumasson)
@@ -97,3 +108,19 @@ Por último, mencionamos que en Z/nZ, la tabla de multiplicar de un número "a" 
 Estos temas están presentado de manera resumida en los capítulos 3.2 3.3 y la primera parte del capítulo 4.1 del libro de Knospe. También están de manera más pausada y detallada en los capítulos 1.2, 1.3 y 1.4 del libro de Hoffstein, Pipher y Silverman.
 Acá adjunto el archivo pdf con la práctica 4, correspondiente a la clase del miércoles 16 de septiembre. (Los ejercicios 2 y 3 de la práctica 3 son también afines a los temas de la clase de ayer).
 
+#### Clase 6
+
+En la clase 6 de criptografía del miércoles 23 de septiembre seguimos viendo aritmética modular. En especial vimos la multiplicación en Z/nZ, e hicimos varias cuentas para tener algo más de intuición de cómo se opera en Z/nZ. 
+Vimos que las unidades de Z/nZ, U(Z/nZ), o sea los elementos inversibles en Z/nZ,  son los números coprimos con n. Vimos que la cantidad de unidades, o sea el cardinal del conjunto U(Z/nZ) se llama phi (n) la función "fi"de Euler. Vimos que 
+1) phi(p) = p - 1
+2) phi(p^l)=p^l- p^{l-1}.
+3) phi(ab)=phi(a)phi(b) si (a:b)=1,
+
+Vimos que el algoritmo de Euclides extendido nos permite encontrar el inverso de una unidad, o sea dado a coprimo con n, encontramos c tal que  ac = 1 (mod n).
+
+Vimos que las unidades forman un grupo, o sea si multiplicamos dos unidades, nos sigue quedando una unidad.
+Vimos como exponenciar, (a mano, veremos técnicas mas rapidas para calcular potencias cuando veamos intercambio de llaves).
+
+Luego vimos el Teorema de Euler (caso general del Pequeño Teorema de Fermat), y el Teorema Chino del Resto.
+
+Si bien estos temas se consideran elementales y son muy antiguos, son la base y la escencia de la matemática que se usa para desarrollar esquemas criptográficos, (además de probabilidad, pero que típicamente se usa para demostrar que un esquema es seguro).
