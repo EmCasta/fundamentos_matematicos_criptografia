@@ -124,3 +124,17 @@ Vimos como exponenciar, (a mano, veremos técnicas mas rapidas para calcular pot
 Luego vimos el Teorema de Euler (caso general del Pequeño Teorema de Fermat), y el Teorema Chino del Resto.
 
 Si bien estos temas se consideran elementales y son muy antiguos, son la base y la escencia de la matemática que se usa para desarrollar esquemas criptográficos, (además de probabilidad, pero que típicamente se usa para demostrar que un esquema es seguro).
+
+#### Clase 7
+En la clase 7 de criptografía del miércoles 30 de septiembre vimos el teorema chino del resto, con su justificiación y ejemplos de como resolver. Luego vimos grupos, con varios ejemplos. 
+En especial mencionamos el teorema de Lagrange, vimos que el orden de un elemento divide al orden del grupo, vimos grupos cíclicos y que los generadores del grupo cíclico Z/nZ son las unidades de Z/nZ.
+
+La guía de ejercicios que adjunto es para repasar estos temas. También les envío el examen del cuatrimestre pasado. Recuerden que el examen es opcional y será el miércoles 14\10, de 20 a 21. Ese día tendremos las primeras dos horas de clases normalmente, y luego será examen. Para poder rendir el examen, hay que haber mantenido la regularidad. 
+
+La clase que viene interpretaremos al TCR en el contexto de grupos, en especial como se relaciona con la phi de Euler y luego comenzaremos a ver cuerpos. Quedan a lo sumo 3 clases de matemática, luego pasamos a ver las aplicaciones concretas a la criptografía.
+
+#### Clase 8
+En la clase  del miércoles 7 reinterpretamos el TCR y el teorema de Euler-Fermat en términos de grupos. Y mencoinamos el teorema de estructura de grupos abelianos finitos. La guía de esta semana son 4 ejercicios simples, para practicar estos temas.
+También vimos varios ejemplos de anillos, los mas relevantes para nuestro curso son los anillos de polinomios K[X], y Z/nZ.
+Luego vimos cuerpos y ejemplos de extensiones de cuerpos. Vimos que si E es una extension de F, entonces E es un F-espacio vectorial.
+
