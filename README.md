@@ -97,28 +97,29 @@ Vimos que toda relación de equivalencia da lugar a una partición, y viceversa.
 
 Luego definimos la relación de congruencia (módulo $n$) en  $\mathbb{Z}$:
 
-$$
+```math
 a ≡ b \mod n\\
 
+
 \text{si  }\: n | ( a - b )
-$$
+```
 
-Los números $\{0,1,2,....,n-1\}$ son representantes de las clases de equivalencia. El conjunto de estas clases de equivalencia se denota por $\mathbb{Z}_{/n \:\mathbb{Z}}$.
+Los números $\{0,1,2,....,n-1\}$ son representantes de las clases de equivalencia. El conjunto de estas clases de equivalencia se denota por $\mathbb{Z}\_{/n \mathbb{Z}}$.
 
-Luego vimos cómo operar en $\mathbb{Z}_{/n \:\mathbb{Z}}$. Además, vimos que la clase de equivalencia de un número a está representada por $r_n(a)$, es decir, por el resto de dividir $a$ por $n$.
+Luego vimos cómo operar en $\mathbb{Z}\_{/n \mathbb{Z}}$. Además, vimos que la clase de equivalencia de un número a está representada por $r_n(a)$, es decir, por el resto de dividir $a$ por $n$.
 
 Dijimos cómo sumar y cómo multiplicar. Al final del día, se trata de hacer las operaciones usuales de suma y producto y luego tomar el resto de dividir por $n$.
 
-Vimos que $\mathbb{Z}_{/n \:\mathbb{Z}}$ es un grupo abeliano (la suma es conmutativa, hay neutro, la operacion es asociativa y hay inverso aditivo).
+Vimos que $\mathbb{Z}\_{/n \mathbb{Z}}$ es un grupo abeliano (la suma es conmutativa, hay neutro, la operacion es asociativa y hay inverso aditivo).
 
-Por último, mencionamos que en $\mathbb{Z}_{/n \:\mathbb{Z}}$, la tabla de multiplicar de un número $"a"$ pasa por todo  $\mathbb{Z}_{/n \:\mathbb{Z}}$ si y solo si $(a : n) = 1$. Esto igual lo veremos con mucho detalle la próxima clase.
+Por último, mencionamos que en $\mathbb{Z}\_{/n \mathbb{Z}}$, la tabla de multiplicar de un número $"a"$ pasa por todo  $\mathbb{Z}\_{/n \mathbb{Z}}$ si y solo si $(a : n) = 1$. Esto igual lo veremos con mucho detalle la próxima clase.
 
 Estos temas están presentado de manera resumida en los capítulos 3.2 3.3 y la primera parte del capítulo 4.1 del libro de Knospe. También están de manera más pausada y detallada en los capítulos 1.2, 1.3 y 1.4 del libro de Hoffstein, Pipher y Silverman.
 
 #### Clase 6
 
-En la clase 6 de criptografía del miércoles 23 de septiembre seguimos viendo aritmética modular. En especial vimos la multiplicación en $\mathbb{Z}_{/n \:\mathbb{Z}}$, e hicimos varias cuentas para tener algo más de intuición de cómo se opera en $\mathbb{Z}_{/n \:\mathbb{Z}}$. 
-Vimos que las unidades de $\mathbb{Z}_{/n \:\mathbb{Z}}$, $\mathcal{U}(\mathbb{Z}_{/n \:\mathbb{Z}})$, o sea los elementos inversibles en $\mathbb{Z}_{/n \:\mathbb{Z}}$,  son los números coprimos con $n$. Vimos que la cantidad de unidades, o sea el cardinal del conjunto $\mathcal{U}(\mathbb{Z}_{/n \:\mathbb{Z}})$ se llama $\varphi (n)$ la función "fi"de Euler. Vimos que :
+En la clase 6 de criptografía del miércoles 23 de septiembre seguimos viendo aritmética modular. En especial vimos la multiplicación en $\mathbb{Z}\_{/n \mathbb{Z}}$, e hicimos varias cuentas para tener algo más de intuición de cómo se opera en $\mathbb{Z}\_{/n \mathbb{Z}}$. 
+Vimos que las unidades de $\mathbb{Z}\_{/n \mathbb{Z}}$, $\mathcal{U}(\mathbb{Z}\_{/n \mathbb{Z}})$, o sea los elementos inversibles en $\mathbb{Z}\_{/n \mathbb{Z}}$,  son los números coprimos con $n$. Vimos que la cantidad de unidades, o sea el cardinal del conjunto $\mathcal{U}(\mathbb{Z}\_{/n \mathbb{Z}})$ se llama $\varphi (n)$ la función "fi"de Euler. Vimos que :
 1) $\varphi(p) = p - 1$
 2) $\varphi(p^l)=p^l- p^{l-1}$.
 3) $\varphi(ab)=\varphi(a)\varphi(b) \text{ si } (a:b)=1$
@@ -135,19 +136,19 @@ Si bien estos temas se consideran elementales y son muy antiguos, son la base y 
 
 #### Clase 7
 En la clase 7 de criptografía del miércoles 30 de septiembre vimos el teorema chino del resto, con su justificiación y ejemplos de como resolver. Luego vimos grupos, con varios ejemplos. 
-En especial mencionamos el teorema de Lagrange, vimos que el orden de un elemento divide al orden del grupo, vimos grupos cíclicos y que los generadores del grupo cíclico $\mathbb{Z}_{/n \:\mathbb{Z}}$ son las unidades de $\mathbb{Z}_{/n \:\mathbb{Z}}$.
+En especial mencionamos el teorema de Lagrange, vimos que el orden de un elemento divide al orden del grupo, vimos grupos cíclicos y que los generadores del grupo cíclico $\mathbb{Z}\_{/n \mathbb{Z}}$ son las unidades de $\mathbb{Z}\_{/n \mathbb{Z}}$.
 
 #### Clase 8
 En la clase  del miércoles 7 reinterpretamos el TCR y el teorema de Euler-Fermat en términos de grupos. Y mencionamos el teorema de estructura de grupos abelianos finitos. 
 
-También vimos varios ejemplos de anillos, los mas relevantes para nuestro curso son los anillos de polinomios $K[X]$, y $\mathbb{Z}_{/n \:\mathbb{Z}}$.
+También vimos varios ejemplos de anillos, los mas relevantes para nuestro curso son los anillos de polinomios $K[X]$, y $\mathbb{Z}\_{/n \mathbb{Z}}$.
 Luego vimos cuerpos y ejemplos de extensiones de cuerpos. Vimos que si $E$ es una extension de $F$, entonces $E$ es un $F$-espacio vectorial.
 
 #### Clase 9
 
 En la clase del miércoles 14/10 comenzamos a ver cuerpos finitos, y algo de polinomios. El objetivo es construir cuerpos finitos de tamaño $p^r$, que usaremos en varios esquemas de encriptación. Si avanzamos a buen ritmo, la clase que viene será la última de matemática abstracta y luego comenzaríamos a dar las aplicaciones de todo lo que hemos ido viendo.
 
-Vimos que los cuerpos finitos tienen características prima, que todo cuerpo finito $K$ tiene como subcuerpo a $F_p$ (que es la forma que llamaremos de ahora en más al cuerpo $\mathbb{Z}_{/p \:\mathbb{Z}}$) para un (único) primo $p$. Vimos por eso que $K$ tiene tamaño $p^r$ con $r= [K:F_p]$ (lo que llamamos el grado de la extensión). En particular no puede haber cuerpos de 6, 10 o 12 elementos (cada uno de estos números tiene dos o más divisores primos diferentes). Anticipamos que para cada primo $p$ y cada $r$ natural, hay un único cuerpo de tamaño $p^r$ , (que se llamará $F_{p^r}$).
+Vimos que los cuerpos finitos tienen características prima, que todo cuerpo finito $K$ tiene como subcuerpo a $F_p$ (que es la forma que llamaremos de ahora en más al cuerpo $\mathbb{Z}\_{/p \mathbb{Z}}$) para un (único) primo $p$. Vimos por eso que $K$ tiene tamaño $p^r$ con $r= [K:F_p]$ (lo que llamamos el grado de la extensión). En particular no puede haber cuerpos de 6, 10 o 12 elementos (cada uno de estos números tiene dos o más divisores primos diferentes). Anticipamos que para cada primo $p$ y cada $r$ natural, hay un único cuerpo de tamaño $p^r$ , (que se llamará $F_{p^r}$).
 
 A estos cuerpos finitos se los llama también cuerpos de Galois, o cuerpos galoisianos, o Galois Fields, y la notación a veces es $GF(p^{r})$, por ejemplo Knospe usa esta notación.
 El nombre es en homage al matemático frances de principios del siglo XIX Evariste Galois.
@@ -173,15 +174,15 @@ Estos dos ejemplos sirvieron para motivar dos cosas:
 
 El problema es que por ejemplo el polinomio $f =  X^2+X+1$ es irreducible en $F_2[X]$ y si a $F_2$ le queremos agregar de prepo una raíz de $f$, en principio no tenemos de donde sacarla (o sea a priori no hay una especie de conjunto números complejos dando vueltas).
 
-Para resolver esto, hicimos una construcción que a primera vista parece rebuscada y abstracta, pero con meditación se vuelve natural, y que además es 100% concreta, como lo vimos en un ejemplo. Paso a resumir la construcción, que es en verdad idéntica a como se construye $\mathbb{Z}_{/n \:\mathbb{Z}}$:
+Para resolver esto, hicimos una construcción que a primera vista parece rebuscada y abstracta, pero con meditación se vuelve natural, y que además es 100% concreta, como lo vimos en un ejemplo. Paso a resumir la construcción, que es en verdad idéntica a como se construye $\mathbb{Z}\_{/n \mathbb{Z}}$:
 
 Tomamos un polinomio en $f$ en $K[X]$ de grado $n$ y definimos una relación de equivalencia en $K[X]$: dos polinomios $g$, $h$ en $K[X]$ son equivalentes si $f$ divide a $(g-h)$.
 Al conjunto de clases de equivalencia lo llamamos $K[X]/f$ y vimos que un sistema de representantes son todos los polinomios de grado menor a $n$.
-Al igual que en $\mathbb{Z}_{/n \:\mathbb{Z}}$ , $K[X]/f$ es un anillo, con la suma usual de polinimios y con el producto $gh$ := resto de dividir $gh$ por $f$.
+Al igual que en $\mathbb{Z}\_{/n \mathbb{Z}}$ , $K[X]/f$ es un anillo, con la suma usual de polinimios y con el producto $gh$ := resto de dividir $gh$ por $f$.
 
 (Esto último dice que si $f$ tiene grado $n$, el producto de $gh$ tiene grado menor a $n$, (e incluso podría ser el polinomio cero))
 
-El hecho crucial es que $f$ es irreducible si y solo si $K[X]/f$ es un cuerpo. (es análogo a $n$ es primo si y solo si que $Z/nZ$ es cuerpo, de hecho la demostración es la misma en ambos casos, usa que el algoritmo de Euclides implica que el máximo común divisor es combinación "lineal").
+El hecho crucial es que $f$ es irreducible si y solo si $K[X]/f$ es un cuerpo. (es análogo a $n$ es primo si y solo si que $\mathbb{Z}\_{/n\mathbb{Z}}$ es cuerpo, de hecho la demostración es la misma en ambos casos, usa que el algoritmo de Euclides implica que el máximo común divisor es combinación "lineal").
 
 Además  si $f$ es irreducible,  $K[X]/f$ es una extension de $K$ de grado $\deg(f)$. Esto es porque una base de $K[X]/f$ como $K$ espacio vectorial es 
 $\{ 1,X,X^2, ....X^{n-1} \}$.
