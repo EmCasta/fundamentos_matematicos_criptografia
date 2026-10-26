@@ -97,9 +97,11 @@ Vimos que toda relación de equivalencia da lugar a una partición, y viceversa.
 
 Luego definimos la relación de congruencia (módulo $n$) en  $\mathbb{Z}$:
 
-$$a ≡ b \mod n\\
+$$
+a ≡ b \mod n\\
 
-\text{si  }\: n | ( a - b )$$
+\text{si  }\: n | ( a - b )
+$$
 
 Los números $\{0,1,2,....,n-1\}$ son representantes de las clases de equivalencia. El conjunto de estas clases de equivalencia se denota por $\mathbb{Z}_{/n \:\mathbb{Z}}$.
 
