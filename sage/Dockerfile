@@ -1,7 +1,5 @@
-# Usamos Ubuntu 22.04 para poder instalar SageMath directamente desde apt
 FROM ubuntu:22.04
 
-# Evita que el instalador interactivo se detenga pidiendo zona horaria
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -13,11 +11,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     g++ \
     && rm -rf /var/lib/apt/lists/*
 
-# Definimos el directorio de trabajo dentro del contenedor
 WORKDIR /cripto
 
 EXPOSE 8888
 
-# Por defecto, al iniciar el contenedor se abrirá la consola interactiva de Sage
 CMD ["bash"]
 
