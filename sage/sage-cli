@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Comando para correr sage dentro de un contenedor de Docker
+# Si se pasa el nombre de un archivo, se corre el archivo .sage
+# En caso contrario, se corre la sage CLI
+
+# IMPORTANTE: correr el comando en el mismo directorio donde
+# se encuentra el archivo sage a correr.
+# Se debe haber buildeado el contenedor con sage-build antes
+
+docker run -it --rm -v "$(pwd)":/cripto sage sage $1
+
+if [[ -n $1 ]]; then
+	echo y | rm $1.py
+fi
