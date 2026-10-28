@@ -1,15 +1,39 @@
 # Fundamentos Matemáticos de la Criptografía - 2C 2026
-#### Dictada por Román Sasyk, FIUBA
+### Dictada por Román Sasyk, FIUBA
 
-### Información sobre la cursada (2C2026)
+## Información sobre la cursada (2C2026)
 La materia consta de un parcialito opcional y un final obligatorio. El parcialito opcional tiene 4 ejercicios y permite sumar hasta 2 puntos a la nota del final. El final tiene alrededor de 7 ejercicios, y la nota mínima para aprobar es un 2 (porque el parcialito suma hasta 2 puntos a la nota del final).
 
 Como no es necesario rendir el parcialito para aprobar la cursada, se exige un 75% de asistencia a las clases (presenciales en Paseo Colón).
 
 En general es una materia bastante tranquila, aunque recomiendo ir manteniendo al día los temas teóricos para entender los contenidos clase a clase, ya que si no se está al día es fácil perderse. También recomiendo leer la bibliografía que recomienda el profe, es muy buena y él saca ejercicios de ahí (especialmente del Knospe).
 
-### Resumen de cada clase
-#### Clase 1
+## Correr SageMath
+
+Algunos ejercicios (opcionales) de las guías, y el libro de Knospe, usan el software [SageMath](https://www.sagemath.org/), un sistema algebraico computacional construido sobre librerías matemáticas como NumPy y SymPy, que está basado en Python. Es bastante utilizado en criptografía.
+
+Hice una imagen de Docker para poder correrlo (la imagen oficial de SageMath existe pero me dio muchos problemas para correrla, también me dio problemas instalar el software localmente en mi máquina). 
+
+Para construir la imagen, ir a la carpeta `sage` y correr:
+
+```bash
+./sage-build
+```
+
+Luego para correr un archivo de extensión `.sage` hice un pequeño script, `sage-cli`:
+
+- Para correr la CLI de `sage` en modo interactivo:
+    ```bash
+    ./sage-cli
+    ```
+- Para correr un archivo `.sage`:
+    ```bash
+    ./sage-cli <nombre-archivo>
+    ```
+Por supuesto, es necesario tener instalados Docker y bash (y preferentemente correr Linux nativo).
+
+## Resumen de cada clase
+### Clase 1
 
 En la primera clase discutimos algunos métodos de encriptación antiguos, como el cifrado de Cesar, el de Vigenere, cifrados por sustitución y nomenclador, el telegrama de Zimmermann, con un poco de su matemática, y marcamos algunas de sus debilidades, ya que en esos esquemas de encriptación se ven muchas de las problemáticas que siguen siendo actuales cuando se quiere enviar mensajes seguros, y sus distintas estrategias de ataque y análisis de frecuencia.
 
@@ -26,7 +50,7 @@ Los temas históricos, junto con su matemática, están detalladamente explicado
 
 [Artículo sobre decriptación de mensajes de Mary Stuart](https://www.tandfonline.com/doi/epdf/10.1080/01611194.2022.2160677?needAccess=true)
 
-#### Clase 2
+### Clase 2
 
 En la clase 2 comenzamos explicando el funcionamiento de la máquina Enigma, 
 y especialmente vimos sus sus vulnerabilidades, algunas de diseño, y otras de ingeniería social. Mi opinión es que es útil tener presente estas vulnerabilidades, ya que variantes de ellas siguen siendo vigentes en situaciones concretas de hoy en día.
@@ -65,7 +89,7 @@ Recomiendo fuertemente a quienes estén interesados profundamente en temas de cr
 
 El estilo/temática de las clases 2 y 3, (que  mencioné que serían diferentes al estilo general de lo que sigue en el curso), es el estilo del libro de Katz-Lindell, que es también el estilo de los cursos de criptografía teórica, como el del MIT o Stanford que les pasé en las referencias. Nosotros, en nuestro curso, seguiremos más bien el enfoque un poco menos profundo (en ese aspecto) de los libros de Knospe y Paar, y el enfoque más informal pero cercano a la realidad del libro de Aumasson. 
 
-#### Clase 4
+### Clase 4
 
 En la clase 4 de criptografía del miércoles 09/09, comenzamos a ver teoría de números elemental. Por las dudas les menciono que a la Teoría de Números también se la llama Aritmética.
 
@@ -79,7 +103,7 @@ La otra referencia que les recomiendo para los temas de la clase 3 son el capít
 Para ver estos temas en castellano, pero fuera del contexto de criptografía, pueden leer el capítulo 4 del [libro de Krick](https://cms.dm.uba.ar/depto/public/grado/fascgrado9.pdf) que a veces se usa en los cursos de álgebra 1 de la Facultad de Ciencias Exactas de la UBA.
 Los temas de los capítulos 5 y 7 de ese libro también los veremos.
 
-#### Clase 5
+### Clase 5
 
 En clase volvimos a repasar el algoritmo de Euclides extendido. Esto nos da algunos de los hechos fundamentales de la teoría: cómo encontrar el MCD sin factorizar y cómo escribir:
 
@@ -116,7 +140,7 @@ Por último, mencionamos que en $\mathbb{Z}\_{/n \mathbb{Z}}$, la tabla de multi
 
 Estos temas están presentado de manera resumida en los capítulos 3.2 3.3 y la primera parte del capítulo 4.1 del libro de Knospe. También están de manera más pausada y detallada en los capítulos 1.2, 1.3 y 1.4 del libro de Hoffstein, Pipher y Silverman.
 
-#### Clase 6
+### Clase 6
 
 En la clase 6 de criptografía del miércoles 23 de septiembre seguimos viendo aritmética modular. En especial vimos la multiplicación en $\mathbb{Z}\_{/n \mathbb{Z}}$, e hicimos varias cuentas para tener algo más de intuición de cómo se opera en $\mathbb{Z}\_{/n \mathbb{Z}}$. 
 Vimos que las unidades de $\mathbb{Z}\_{/n \mathbb{Z}}$, $\mathcal{U}(\mathbb{Z}\_{/n \mathbb{Z}})$, o sea los elementos inversibles en $\mathbb{Z}\_{/n \mathbb{Z}}$,  son los números coprimos con $n$. Vimos que la cantidad de unidades, o sea el cardinal del conjunto $\mathcal{U}(\mathbb{Z}\_{/n \mathbb{Z}})$ se llama $\varphi (n)$ la función "fi"de Euler. Vimos que :
@@ -134,17 +158,17 @@ Luego vimos el Teorema de Euler (caso general del Pequeño Teorema de Fermat), y
 
 Si bien estos temas se consideran elementales y son muy antiguos, son la base y la escencia de la matemática que se usa para desarrollar esquemas criptográficos, (además de probabilidad, pero que típicamente se usa para demostrar que un esquema es seguro).
 
-#### Clase 7
+### Clase 7
 En la clase 7 de criptografía del miércoles 30 de septiembre vimos el teorema chino del resto, con su justificiación y ejemplos de como resolver. Luego vimos grupos, con varios ejemplos. 
 En especial mencionamos el teorema de Lagrange, vimos que el orden de un elemento divide al orden del grupo, vimos grupos cíclicos y que los generadores del grupo cíclico $\mathbb{Z}\_{/n \mathbb{Z}}$ son las unidades de $\mathbb{Z}\_{/n \mathbb{Z}}$.
 
-#### Clase 8
+### Clase 8
 En la clase  del miércoles 7 reinterpretamos el TCR y el teorema de Euler-Fermat en términos de grupos. Y mencionamos el teorema de estructura de grupos abelianos finitos. 
 
 También vimos varios ejemplos de anillos, los mas relevantes para nuestro curso son los anillos de polinomios $K[X]$, y $\mathbb{Z}\_{/n \mathbb{Z}}$.
 Luego vimos cuerpos y ejemplos de extensiones de cuerpos. Vimos que si $E$ es una extension de $F$, entonces $E$ es un $F$-espacio vectorial.
 
-#### Clase 9
+### Clase 9
 
 En la clase del miércoles 14/10 comenzamos a ver cuerpos finitos, y algo de polinomios. El objetivo es construir cuerpos finitos de tamaño $p^r$, que usaremos en varios esquemas de encriptación. Si avanzamos a buen ritmo, la clase que viene será la última de matemática abstracta y luego comenzaríamos a dar las aplicaciones de todo lo que hemos ido viendo.
 
@@ -157,7 +181,7 @@ Vimos que los polinomios en un cuerpo $K$, se comportan como $\mathbb{Z}$,
 o sea hay algoritmo de división, divisibilidad, mcd, algoritmo de Euclides extendido, y que el mcd entre f y g , o sea $(f:g)$ es el polinomio mónico de grado mínimo que es combinación de $f$ y $g$ (donde los coeficientes son polinomios) o sea $( f : g ) = kf + hg$ con $k$, $h$ polinomios en $K[X] $.
 Lo que controla y permite que todo esto se pueda hacer es el grado del polinomio.
 
-#### Clase 10
+### Clase 10
 
 En las últimas dos clases  vimos  $K[X]$, el anillo de polinomios en un cuerpo $K$. El grado del polinomio es lo que nos permite hacer algoritmo de división, y algoritmo de Euclides y encontrar el máximo común divisor entre dos polinomios. 
 
