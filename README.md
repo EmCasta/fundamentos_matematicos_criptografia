@@ -1,5 +1,5 @@
-# Fundamentos Matemáticos de la Criptografía - 2C 2026
-### Dictada por Román Sasyk, FIUBA
+# Fundamentos Matemáticos de la Criptografía
+### Dictada por Román Sasyk, en FIUBA
 
 ## Información sobre la cursada (2C2026)
 La materia consta de un parcialito opcional y un final obligatorio. El parcialito opcional tiene 4 ejercicios y permite sumar hasta 2 puntos a la nota del final. El final tiene alrededor de 7 ejercicios, y la nota mínima para aprobar es un 2 (porque el parcialito suma hasta 2 puntos a la nota del final).
