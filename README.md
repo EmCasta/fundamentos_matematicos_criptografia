@@ -216,3 +216,38 @@ En particular, la conclusion es que si $K =F_p$, el cuerpo finito con $p$ elemen
 Por último vimos que  si $f$ en $K[X]$ es irreducible, el mismo polinomio $f$, pero ahora visto como en la indeterminada $Y$, tiene una raíz en el cuerpo $K[X]/f$.  De hecho la raíz es $X$. Esta es la manera de agregar raíces (casi a partir de la nada misma!!!) . La primera (y segunda) vez que uno ve esto, puede llegar a sentir que le va a explotar a cabeza. Sin embargo, en ejemplos en cuerpos finitos se puede ver que al final esto es re-contra concreto, y que además sin esta teoría, sería casi imposible hacer una tabla de multiplicar para obtener un cuerpo.
 
 También dijimos qué significa "cuerpo de descomposición de un polinomio $f$",  y dijimos que haciendo la construcción anterior, de $K[X]/f$ (quizá varias veces) siempre existe cuerpo de descomposición. (esto en ingles se dice *Splitting Field*).
+
+### Clase 11
+
+La clase del miércoles 28 de octubre 2026 (casi que) terminamos de ver los temas de cuerpos finitos.
+
+Primero vimos que  si $f$ en $K[X]$ es irreducible, el mismo polinomio $f$, pero ahora visto como en la indeterminada $Y$, tiene una raíz en el cuerpo $K[X]/f$.  De hecho la raíz es $X$. Esta es la manera de agregar raíces casi a partir de la nada misma!!!) . La primera (y segunda) vez que uno ve esto, puede llegar a sentir que le va a explotar a cabeza. Sin embargo, en ejemplos en cuerpos finitos se puede ver que al final esto es re-contra concreto, y que además sin esta teoría, sería casi imposible hacer una tabla de multiplicar para obtener un cuerpo.
+
+Luego dijimos qué significa cuerpo de descomposición de un polinomio $f$,  y dijimos que haciendo la construcción anterior, de $K[X]/f$ (quizá varias veces) siempre existe cuerpo de descomposición. (esto en ingles se dice *Splitting Field*).
+
+Luego vimos que si existiera un cuerpo finito de $q=p^r$ elementos, todos sus elementos serían raíces del polinomio $X^q-X$. (la justificación de esto es el idéntica a la del teorema de Euler-Fermat).
+
+Eso diría, en términos matemáticos, que todos los cuerpos de q elementos son isomorfos, y son el cuerpo de descomposición del polinomio $X^q-X$ (en criollo, significa que hay un solo cuerpo de $q=p^r$ elementos, aunque lo podríamos representar de distintas maneras)
+El uso del condicional en la oracíones anteriores se debe a que hasta ese momento no sabíamos que existía tal cuerpo. El remate para justificar su existencia fue cuando vimos que el conjunto de raices de $X^q-X$ es un cuerpo. El hecho fundamental que permite hacer esto ultimo es el morfismo de Frobenius, que dice que en un cuerpo de caracteristica $p$, si $q=p^r$ entonces, $(a+b)^q=a^q + b^q$. (esto sale de que los coeficientes del binomio de Newton son números combinatorios, todos divisibles por $p$, y por ende son cero en un cuerpo de característica $p$).
+
+También repasamos el polinomio derivado, que se calcula como en análisis, pero en cuerpos finitos pasan cosas "raras, pero buenas", por ejemplo el polinomio $X^p-1$ tiene grado $p$, pero su derivada da cero en $F_p[X]$.
+Vimos que el polinomio derivado sirve para detectar multiplicidad de raíces y lo usamos para decir que el polinomio $X^q-X$ tiene todas sus raíces simples (o sea, tiene $q$ raíces, todas diferentes en alguna extensión de $F_p$). 
+
+En la parte final de la clase empezamos a ver criptografía simétrica, o de llave privada, que se divide en dos tipos, stream ciphers y block ciphers. Nos focalizamos en el primer tipo.
+
+En los stream ciphers se encripta bit a bit. Notamos que la única forma balanceada de encriptar un bit es haciendo un X-OR con otro bit aleatorio. (recordar que x-or es suma en $Z/2Z$). 
+
+El principal problema teórico y práctico de los stream ciphers es como generar tiras (keyStreams) de bits aleatorios. En ese sentido los stream ciphers son muy parecidos al One Time Pad. si $m$ es un mensaje de longitud $l$, y $k$ es llave de longitud $k$, la encriptación es $c= m\oplus k$ (el más es el x-or, bit a bit). Y la decriptación es $m=c\oplus k$ (o sea, Alice y bob tienen la misma llave y el algoritmo de encriptación es el mismo que el de decriptación).
+
+Luego discutimos que la aleatoriedad pura es dudosa de que exista, que en caso de existir, o sea creer que ciertos fenómenos físicos son aleatorios, la aleatoriedad pura sería costosa y lenta de generar.  mencionaremos al extractor de von Neumann, que es un procedimiento al que a partir de una tira de bits aleatoria (pensemos una medición de un fenómeno aleatorio), nos da una tira de bits aleatoria, sin sesgo (unbias), (algo de esto está en la sección 1.5 del libro de Knospe, pg 23 y 24).
+
+Además vimos que la aleatoriedad pura, así de una no sería útil en criptografía, ya que si Alice generara una tira aleatoria de bits, $k$, para usar como llave en un stream cipher, Bob no tiene forma de generar la misma tira de bits $k$ para descifrar. (Bah, la única forma sería que Alice le pasara a Bob su tira aleatoria de antemano, como en el one time pad, y ya vimos que eso es inviable, salvo en casos contados con los dedos de la mano, como era la comunicación del presidente de USA con el de la URSS).
+
+De ahí viene una necesidad de generar números (o bits), o tiras de números (o bits)  pseudo aleatorios. Mencionamos que pseudo aleatoriedad es muy usada en aplicaciones, y es muy anterior a criptografía. Por ejemplo en los métodos Monte Carlo. En esos casos uno quiere generar tiras de bits, que parezcan aleatorios, (o sea que pasen ciertos test estadísticos, como por ejemplo la cantidad de ceros es la misma que la de unos, y que cualquier patron de longitud l aparezca con la misma frecuencia, o sea 00, 01, 11, 10 deberían aparecer la misma cantidad de veces, y así siguiendo). En estos casos, uno lo que busca es una aleatoriedad controlada, que por ejemplo sirva para volver a reproducir un experimento).
+
+Mencionamos que esto no es suficiente en criptografía, porque en este tema además de pasar los test estadísticos no debe poder inferirse el próximo bit en la tira, a partir de los bits anteriores. Por ejemplo el algoritmo de generar números pseudo aleatorios en ANSI C es un algoritmo de la forma 
+$k_{i+1}=a k_i + b \mod m$ . Acá $a$, $b$, $m$ son fijos y conocidos, y entonces a partir de conocer un $k_i$, se conocen todos los siguientes, y los anteriores también! 
+
+Mencionamos por ahora por arriba ciertos stream ciphers, como a5/1, Trivium, Salsa y Cha Cha. Explicamos que los stream ciphers son muy usados en telefonía, pero que hasta no hace tanto, no eran tan populares, por el mero hecho de que los que habían, se los creía que ya habían sido crackeados por distintas gobiernos. Esto comenzó a cambiar recién alrededor del 2010, con la competencia e-STREAMS.
+
+La clase que viene veremos formas de generar números pseudoaleatorios criptográficamente seguras y algunos de los stream ciphers que mencioné recién. De ahora en más, las clases no tendrán tanto énfasis en la matemática y uno puede entender en lineas generales lo que sigue, sin haber aun dominado los temas de teoría de números de las últimas cases.  
