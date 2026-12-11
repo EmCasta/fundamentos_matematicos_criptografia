@@ -329,3 +329,142 @@ AL final de la clase mencionamos que que debido al carácter lineal del disposit
 Hay un algoritmo, de Berlekam-Massey que permite resolver esto (o sea hallar $A$) más rápido que eliminación Gaussiana, que ya de por sí es rápida. 
 La observación a los dos párrafos anteriores es que uno puede encontrar la matriz $A$ a partir de $2m$ bits de salida del dispositivo LFSR, o sea $2m$ bits del keystream, (que no es lo mismo que $2m$ bits consecutivos del ciphertext, ya que este último se obtiene a partir de X-OR el mensaje con el keystream). Pero eso típicamente no es problema, porque usualmente se conocen o se pueden adivinar los primeros pocos bits de un mensaje, por ejemplo por ser un encabezado, la fecha del día, etc, como ocurría con la maquina Enigma. A partir de adivinar esos primeros $2m$ bits del mensaje, se hace X-OR con el ciphertext y se tienen los $2m$ primeros bits del keystream.
 
+### Clase 13
+
+En la clase 13 de Criptografía del miercoles 11 de noviembre explicamos que debido al carácter lineal del dispositivo (que en términos matemáticos dice que la salida se obtiene de hacer la matriz $A$ por el seed) los LFSR no son criptograficamente seguros, ya que si usan $m$ flips-flops, con conocer $2m$ bits consecutivos de salida se puede armar un sistema lineal de $m$ ecuaciones con $m$ incógnitas que permite encontrar la matriz $A$,  y por ende el circuito del dispositivo. Además, conocidos  $A$ y $m$ bits consecutivos de la salida, se puede predecir todo lo que saldrá del LFSR (o sea el keystream) y todo lo que salió antes invirtiendo $A$.
+
+Mencionamos que hay un algoritmo, de Berlekam-Massey que permite resolver esto (o sea hallar $A$) más rápido que eliminación Gaussiana, que ya de por sí es rápida. 
+
+La observación a los dos párrafos anteriores es que uno puede encontrar la matriz $A$ a partir de $2m$ bits de salida del dispositivo LFSR, o sea $2m$ bits del keystream, (que no es lo mismo que $2m$ bits consecutivos del ciphertext, ya que este último se obtiene a partir de X-OR el mensaje con el keystream). Pero eso típicamente no es problema, porque usualmente se conocen o se pueden adivinar los primeros pocos bits de un mensaje, por ejemplo por ser un encabezado, la fecha del día, etc, como ocurría con la maquina Enigma. A partir de adivinar esos primeros $2m$ bits del mensaje, se hace X-OR con el ciphertext y se tienen los $2m$ primeros bits del keystream.
+
+Luego pasamos a ver dos stream ciphers concretos optimizados para hardware: A5/1 y Trivium.
+
+**A5/1** 
+
+Es un stream cipher diseñado por la comunidad Europea a principios de los años 80 y puesto en uso en telefonía móvil en 1987 en las redes GSM (Global System Mobile Communications). Se usó en Estados Unidos también. Para países fuera de Europa y EEUU, lanzaron un protocolo A5/2 que era exprofeso menos seguro que el A5/1, para poder espiar más fácilmente. Ya hace mucho que el A5/2 está prohibido por lo fácil de crackear por cualquiera. 
+
+Discutimos que originalmente los ingenieros propusieron que el sistema fuera de 128 bits de seguridad (o sea llave de 128 bits), que en ese momento (principios de los 80) creían que en 15 años seria posible crackear 128 bits, pero hoy se cree que 128 bits de seguridad es más que suficiente para asegurarse contra un ataque por fuerza bruta por muchísimos años. Sin embargo, por presiones de Inglaterra, bajaron la seguridad del A5/1 a 64 bits (para poder espiar) y aun más, la bajaron en la implementación a 54 bits, llenando 10 lugares del seed con ceros.
+
+La implementación del A5/1 fue mantenida en secreto, hasta que en 1999 un ingeniero, con alguna información pública y desarmando un teléfono antiguo pudo hacer ingeniería inversa y descubrir completamente la implementación, que luego sí hicieron pública. Varios papers de entre 2000 y 2006 ya suponían que la NSA podía crackear el sistema, y que con cierto poder de computo se podían precalcular tablas y luego crackear el sistema en tiempo real. Los leaks de Snowden de 2013 confirmaron que NSA podía (y lo hacía!) desencriptar conversaciones en tiempo real.
+
+Por ejemplo, se sabía de mediados del 2000 que a pesar de tener una llave de 64 bits, con $2^3=8$ mega bits de salida dejaba de pasar test estadísticos de aleatoriedad, y no servía como PRNG.
+Otra cosa que discutimos es que en nuestra vida cotidiana, cambiamos el teléfono cada pocos años, entonces desde el consumidor, no sería tan problemático este tipo de cosas porque se mejora la tecnología y listo. El asunto es que hay muchas otras aplicaciones/ dispositivos que no se pueden cambiar tan alegremente y los equipos que lo soportan, como antenas satélites etc, mucho menos. Parece ser que uno de los ataques a A5/1 era que ciertos equipos (no digo celulares, sino antenas etc)  soportaban A5/2 y el mero hecho de que lo soportara, permitía descifrar A5/1, aunque la comunicación no usara A5/2: el backward compatibility puede ser muy problemático, pero típicamente inevitable.
+
+Explicamos cómo funciona A5/1:
+
+Son 3 LFSR específicos puestos en paralelo, uno de 19 bits, otro de 22 y otro de 23 (en circuito esto es muy económico!) la salida, o sea el keystream, se obtiene haciendo X-OR de los tres LFSR. Hasta ahí es todo lineal. El componente no lineal reside en el mecanismo de disparar los  relojes de cada LFSR (y por ende "avanzar" en la tira de bits). El mecanismo es de votación: se leen los bits de la posición 9 del  LFSR1 y de las posiciones 11 de los LFSR2 y LFSR3. La mayoría  dispara sus relojes, y si uno queda en minoría, ese no se dispara.
+
+Por ejemplo si la lectura es 0 1 0 lo que ocurre es que LFSR1 y LFSR3 disparan su reloj (y por ende "avanzán" sus bits, mientras que el LFSR2, queda quieto). Si la lectura fuera 0 1 1 avanzan el LFSR2 y LFSR3 mientras que LFSR1 queda quieto. La lectura 0 0 0 los tres disparan su reloj.
+ 
+ Una cuenta fácil indica que los LFSR se disparan con probabilidad 3/4 en cada votación (fíjense que esto ya da cierta asimetría). El hecho de que la votación venga de bits del "principio" también fue explotado como vulnerabilidad.
+
+Desde el punto de vista de la ingeniería, este mecanismo es muy sencillo, económico, rápido y básicamente impredecible salvo que se disponga de mucho poder como la NSA. 
+
+Ahí discutimos también que sería factible modificar esto para hacerlo más seguro, por ejemplo poniendo LFSR más largos, o más cantidad, por ejemplo 5 en lugar de 3. Esto seguiría siendo circuitalmente económico y rápido. 
+
+Los problemas de hacer esto son los siguientes: puede pasar que al agregar más LFSR, se vuelva teóricamente más difícil de predecir, pero que internamente ocurra algo que por ejemplo en ciertos casos large periodos cortos, o patrones. O sea, no por creer que la cosa parezca más difícil es realmente más difícil en la práctica. Pero el problema más grave es de implementación: Al final del día, estos son circuitos eléctricos, o sea, objetos físicos y un atacante podría (y se hace) atacar/modificar al dispositivo físico en sí mismo, con microscopios, calor, laser, etc etc. Entonces si la fabricación no es en masa, una empresa (que no sea gigante tipo Apple, IBM) tendría que por sí misma comprar los componentes y ensamblar o peor aún mandar a fabricar a otra empresa (Recuerden que por ejemplo, hace poco hubo un ataque en masa de Israel a Hezbollah en el Libano donde los israelíes hicieron explotar todos los pagers en simultáneo, aparentemente, el sabotaje fue cuando una empresa taiwanesa fabrico los pagers), y estos son vulnerabilidades enormes, por más que los aspectos teóricos de funcionamiento sean perfectos.
+
+Al final del día la dificultad no sería solo desarrollar stream ciphers más o menos seguros, sino lograr convencer a otros que sean usados.
+
+Lo de A5/1 se puede ver en Wikipedia. Esta muy escueto en ejemplo 6.20 del libro de Knospe. Más detallado y con ataques, en el libro de Aumasson Pg 98 a 101.
+
+También vimos **Trivium**. Es un stream cipher del 2008, surgido por una competición llamada eStream para fomentar stream ciphers. Trivium fue uno de los 3 stream ciphers seleccionados para ser implementados en hardware. Este también esta inspirado en los LFSR, pero es sustancialmente más difícil de explicar por email en texto. Está mencionado al pasar en el libro de Knospe ejemplo 3.19. Y está explicado con más detalle en el libro de Paar, páginas 61 a 64, y mencionando en el libro de Katz-Lindell pg 213.
+
+En lineas generales Trivium son 3 circuitos (similares a) LFSR puestos en paralelo, de 93, 84 y 111 bits respectivamente, a los que se hace X-OR para sacar el key stream. En circuito Trivium usa 299 flip flops, 3 ANDs y 11-X-OR's. O sea, re contra económico. 
+
+La idea, en lugar de usar un mecanismo de votación para disparar relojes, es usar tres compuertas AND, o sea 3 multiplicaciones para dar no linealidad, y sumarlas X-OR con otros estados para alimentar las tres entradas.
+
+Las ecuaciones que describen el sistema son simples de escribir, están en la página 63 del libro de Paar. 
+
+La llave es de 80 bits, y usa un IV (Initialization Value) de 80 bits. Se inicializa el circuito y se dispara el reloj $4 \times 288 = 1152$ veces antes de largar el primer bit del keystream. La idea de hacer esto es mezclar bien las cosas antes de mostrar la salida, para lograr mayor "confusión". 
+Hasta hoy no hay ataques eficaces contra Trivium, ni siquiera se sabe el período de la salida. Los autores garantizan período de al menos $2^64$ bits, que es lo que pedía la competición, pero argumentan heurísticamente que con probabilidad muy alta el período debería ser como poco  $2^93-1$. (Lo más largo posible es $2^288-1$, 288 es la cantidad total de flip-flops).
+
+Acá les mando dos papers:
+
+El de la especificación de Trivium, y uno del 2020 que hace un ataque a Trivum, manipulando los chips para sacar la clave. Ambos son interesantes para mirar por arriba al menos. 
+
+Luego pasamos a ver stream ciphers optimizados para software. 
+
+**Salsa20**, y su variante **ChaCha** fueron desarrollados en 2005 y 2008 por el matemático Daniel Bernstein. Son muy rápidos en software, incluso más rápidos que el block cipher AES cuando el chip no tiene instrucciones dedicadas para el block cipher AES. 
+
+La idea de construcción de Salsa20 es simple, y está basada en la confección de block ciphers de difusión y confusión.
+
+Los detalles finos son difíciles de escribir por email, pero básicamente consta de una matriz $S$ de 4 por 4 con cada entrada un número de 32 bits, considerado como elemento de $Z/2^{32}Z$ a la que se le hacen las siguientes operaciones:
+
+1) una operación que se llama QUARTER ROUND (y)  que opera en las 4 entradas de un vector  $y = [A \:B \:C \:D]$ mezclándolas haciendo:
+
+    a) sumas establecidas por el algoritmo en $Z/2^{32}Z$ entre $A,B,C,D $
+
+   b) shifts a izquierda cíclicos en esas sumas (o sea, lo que sale por la izquierda entra por la derecha).
+
+      a) y b) dicen cómo pasar de un estado 
+            $y = [A B C D]$
+      a otro nuevo estado 
+           QUARTER ROUND (y) = [A' B' C' D'] 
+     cambiando en este orden B, C,D, y por último A.
+
+      Por ejemplo la regla para cambiar B es B = B X-OR ( (A+D)<<<7 ), donde <<<7 significa hacer un shift de 7 bits.
+
+2) una operación ROW ROUND(S), que hace cuatro quarter rounds, uno por cada fila de la matriz $S$ del siguiente modo:
+
+    i)  a la primera fila como está, 
+
+    ii)  a la segunda fila corrida en 1 a la izquierda, 
+
+    iii) a la tercera fila en 2 a la izquierda 
+
+    iv) a la cuarta fila corrida en 3 a la izquierda.
+3) una operación COLUMN ROUND (S)= ROW ROUND( S^t )^t. (o sea, transpone la matriz, le hace ROW ROUND y vuelve a transponer.
+
+4) DOBLE ROUND (S) = ROW ROUND ( COLUMN ROUND (S) )
+
+5) Se repite 10 veces el DOBLE ROUND (S).
+
+Esto garantiza que se mezclan bien las entradas originales de $S$.
+
+Ahora hay que especificar como se llena la matriz $S$: la llave son 8 entradas de la matriz, cada una de 32 bits, ( o sea que la llave es de $2^32^5 = 2^8 = 256$ bits) , las 4 entradas de la diagonal son fijas, y 100% determinadas por el algoritmo, y es un pun de la frase
+"expand 32-byte k" separada en 4 bloques de cuatro letras. Luego la matriz tiene 2 entradas, o sea 64 bits, de counter, y otras 2 entradas, o sea otros 64 bits, de NONCE (o IV ).
+
+Todas las entradas de la matriz que queda después de hacer:
+
+        ( 10 DOBLE ROUND(S) ) + S 
+          
+(la suma es coordenada a coordenada en $Z/2^{32}Z$ )  se usan para encriptar. O sea, se encripta de a 512 bits a la vez, haciendo como todo stream cipher una X-OR del keystream con el plaintext para obtener el ciphertext. 
+
+Con una misma llave $k$ y un mismo NONCE N, SALSA20 da un keystream de $2^73$ bits, (que es enorme). Esto se obtiene incrementando el Counter y largando como bits del stream cipher Salsa20(k,N, 0), Salsa20(k,N,1),  Salsa20(k,N,2), ...donde k es la llave de 512 bits, N es el NONCE y 0,1,2,...es el counter.
+
+Como cualquier aplicación práctica, no hay motivo teórico que justifica Salsa20 sea un PRNG. De hecho, se sabe que Salsa20/8, o sea Salsa20 pero solo con 4 DOUBLE ROUNDS, hay un ataque teórico que en $2^{251}$ intentos encuentra la llave, (en lugar de brute force attack que requeriría de probar con $2^{256}$ llaves). Como cualquier cosa de más de $2^{100}$ el ataque es  técnicamente inviable en la práctica.
+
+Salsa20 está bien diseñado contra lo que se llama "differenial cryptoanalysis", que es una técnica de ataque (dentro del estilo CPA, Chosen Plaintext Attack) que mira cómo evoluciona la encriptación al cambiar unos bits en el mensaje (o sea, no compara plaintext con ciphertext sino los cambios en el ciphertext a partir de cambios en el plaintext) para detectar bias, e idealmente encontrar la llave.
+
+ChaCha, es una variante de Salsa muy usada en aplicaciones, y es uno de los stream ciphers para software seleccionados en la competición europea e-STREAMS. El mecanismo de ChaCha20 es el mismo que el de Salsa20. 
+
+Antes de la competición e-STREAMS, los stream ciphers eran casi mal vistos. La competición tenía la intención de revertir esa percepción y lo logró. Los stream ciphers anteriores, como A5/1 eran inseguros porque estaban diseñados para serlo, pero hoy no hay motivo teórico de fondo fuerte para preferir stream ciphers como Salsa20 o Trivium sobre block ciphers como AES. Las preferencias son más bien asociadas a la implementación, los recursos, o los standards. AES es un standard de la NIST, (e imagino que muchas cosas en Estados Unidos deben estar forzadas a usar AES), mientras que los otros son recomendaciones de e-STREAMS. 
+
+Casi todo esto está explicado en las páginas 106 a 113 en el libro de Aumasson, además con criptoanálisis y con ejemplos numéricos de cómo cambian dos matrices iniciales $S$ luego de algunos pocos rounds, con un solo bit de diferencia en la llaves). 
+
+En las páginas 130 a 134 en el libro de Knospe está el algoritmo de Salsa y ChaCha, sin discusión del criptoanálisis.
+También está en las páginas 55 a 61 del libro de Paar, en ese libro también es relevante la sección 2.5 Further reading.
+
+
+También les mando un link a un artículo que apareció en el NY Times, sobre algo de criptográfica con la CIA.
+
+https://www.nytimes.com/2026/06/12/science/kryptos-sale-cryptography.html
+
+sobre el mismo tema, pero el año pasado, salió un artículo el año pasado, para mí aun más interesante:
+
+https://www.nytimes.com/2025/10/16/science/kryptos-cia-solution-sanborn-auction.html
+
+La historia del artículo del 2025 es más o menos así: La CIA tiene una escultura a la entrada de su edificio desde 1990, es un criptograma. 3 de los 4 ciphertext ya fueron descifrados hace años. El escultor, estaba por subastar la solución del 4to criptograma, y esperaba ganar 500.000 usd. Por algo que salió en la prensa, dos personas buscaron en el Smithsonian Institution los archivos del escultor, y entre ellos estaba un papel con la solución!!!
+El escultor los contactó para darles plata y que se queden callados. Los tipos dijeron que no. La casa de subasta los intimó legalmente a que no develen el criptograma porque interfiere con negocios etc etc. 
+
+Yo encuentro esto fascinante y muy afín a cosas que hablábamos ayer en clase, porque al final del día, son todos ejemplos de lo mismo: cómo las fallas son por cosas zonzas y no por la teoría, que la teoría no es todo, y las características humanas que hacen fallar los sistemas son pocas: estupidez, ambición, falta de rigor, despecho, (una vez más me viene a la mente la máquina ENIGMA).
+
+>**Fe de erratas**:
+>
+> Aprovecho la ocasión para corregir un error, del que se percató un compañero. La tabla de poliniomos que les pasé en un link, es de polinomios irreducibles, no necesariamante primitivos. Acá les paso una tabla de polinomios primitivos en $F_2$, uno por cada grado, hasta grado 100.
+>Está extraida del libro de Lidl y Niederreiter "Finite Fields", que es un libro viejo (1995) pero muy usado de cuerpos finitos en electrónica y computación.
+>
+>Copio textual el mensaje del compañero detectando el error:
+>
+>Por las dudas les comento que el link compartido lleva a una tabla de polinomios irreducibles, no primitivos. En el ejercicio 2 de la guía 10, si usamos el polinomio mencionado en la tabla del ingeniero de HP ("8,4,3,1", o sea $x ^ 8 + x ^ 4 + x ^ 3 + x + 1$), si bien no es algo que pida el ejercicio, comprobé computacionalmente que con estado inicial FF = 11111111 el período es 51, y no $2 ^ 8 - 1 = 256 - 1 = 255$. Si en cambio uno prueba por ejemplo con $x ^ 8 + x ^ 4 + x ^ 3 + x ^ 2 + 1$, uno de los $\varphi(q - 1) / n = \varphi(255) / 8 = 128 / 8 = 16$ polinomios primitivos de grado 8 en $F_2[x]$ (que por cierto mañana les voy a preguntar por qué vale esta fórmula pues en clase no lo entendí del todo), el periodo ahora si es 255, el máximo posible con 8 flip-flops (osea dicho polinomio si es primitivo, a diferencia del poli del ingeniero de HP).
