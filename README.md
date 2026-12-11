@@ -251,3 +251,81 @@ $k_{i+1}=a k_i + b \mod m$ . Acá $a$, $b$, $m$ son fijos y conocidos, y entonce
 Mencionamos por ahora por arriba ciertos stream ciphers, como a5/1, Trivium, Salsa y Cha Cha. Explicamos que los stream ciphers son muy usados en telefonía, pero que hasta no hace tanto, no eran tan populares, por el mero hecho de que los que habían, se los creía que ya habían sido crackeados por distintas gobiernos. Esto comenzó a cambiar recién alrededor del 2010, con la competencia e-STREAMS.
 
 La clase que viene veremos formas de generar números pseudoaleatorios criptográficamente seguras y algunos de los stream ciphers que mencioné recién. De ahora en más, las clases no tendrán tanto énfasis en la matemática y uno puede entender en lineas generales lo que sigue, sin haber aun dominado los temas de teoría de números de las últimas cases.  
+
+### Clase 12
+
+En la clase 11 de criptografía, del miércoles 4 de octubre, comenzamos dando la definición teórica de un "generador de números pseudo-aleatorios" PRNG (que sea criptograficamente segura). Esto es la definición 3.14 del libro de Katz y Lindell. 
+
+La interpretamos como que un adversario con recursos computacionales finitos (o sea, vida real) no puede distinguir entre una tira $r$ de $l(n)$ bits elegida al azar de una tira $G(s)$ de $l(n)$ bits obtenida del algoritmo determinístico $G$, donde $s$ es una tira de $n$ bits elegida al azar. Recordar que $n$ es muchísimo más chico que $l(n)$, que $n$ se llama el parámetro de seguridad (que típicamente será la longitud de la llave o Seed) y que $l(n)$ se llama el factor de expansión de $G$.
+
+Dijimos que no se sabe si existe un PRNG (según la definición 3.14) aunque se cree que existe, y que su existencia está ligada a la solución de muchos otros problemas de complejidad (*complexity in theoretical computer sciences*).
+
+Luego mencionamos el algoritmo BBS (Blum, Blum, Shub) de 1986 que usa reciprocidad cuadrática:  a partir de $M=pq$  con $p, q$ primos, ambos congruentes a $3 \mod 4$, se define la sucesión recursiva
+```math
+S_{n+1} = (S_n)^2 \mod M
+```
+la tira de bits para usar en el stream cipher es (por ejemplo) el último bit de $S_n$, o sea la paridad de sucesión. (el inconveniente práctico de BBS es que si bien los $S_n$ son largos, (de longitud igual a la longitud de $M$), solo se usa un bit de cada $S_n4 para encriptar, esto obviamente es ineficiente (piensen que el ejemplo lineal y que los LFSR usan todos los bits para encriptar). Mencionamos que el algoritmo BBS es criptográficamente seguro si y solo si el problema de factorizar es computacionalmente difícil.
+
+Discutimos también por qué, a pesar de una primera reacción reacia, es sensato y deseado que la seguridad de un esquema de encriptación se lo emparente con un problema más conocido y estudiado, y que como ese problema conocido no fue aun resuelto se lo considera difícil, y por ende al esquema criptográfico se lo considera seguro. El problema de factorizar es posiblemente el problema más importante en criptográfía y en teoría de números aplicada.
+
+(A la vez, mi experiencia es que algunos problemas que se creen difíciles, no se los estudia porque se dice que son difíciles, hasta que algún día, alguien que viene de la nada lo resuelve: Ejemplos, la versión de la Twin Prime Conjecture que resolvió Zhang en 2013, y el paper famoso PRIMES ARE IN P de 2005, de tres indios, dos de ellos estudiantes de licenciatura en computación, que mencionaremos más adelante en nuestro curso). Sin embargo creo que el problema de factorizar es cada vez más escudriñado y por gente muy buena.
+
+El libro de Katz y Lindell es super interesante para aprender criptografía teórica y es el libro que se usa mucho en los cursos de doctorado de criptográfica en Estados Unidos. Más o menos, nosotros vimos en nuestro curso, pero con mucho menos rigor y detalle, los capítulos 1, 2, y 3.1, 3.2 y 3.3. (la contra es que teoría de números no está desarrollado en este libro). Para complementar/profundizar la clase 10 les recomiendo leer los capítulos 3.3.1 y 3.3.2. 
+
+Luego pasamos a ver LFSR (linear feedback shift registers). En matemática esto se lo puede llamar recurrencia lineal.
+
+Los LFSR son circuitos eléctricos económicos y simples, que producen tiras de bits larguísimas, y muy rápido, a un costo mínimo de cirtuitería, electricidad, y superficie.
+
+Recordamos que un flip-flop es un circuito electrónico, que es la unidad básica de almacenamiento. Es un dispositivo que almacena un bit, y que  tiene una entrada, una salida y (una entrada para) un reloj. Lo que le entra (0 o 1)  lo almacena, y lo larga a la salida con cada tick del reloj. La entrada permite cambiar el estado del flip flop.
+
+Los LFSR son una cadena de flip-flops puestos en serie, y que las salidas de algunos de los flip-flops se las suma (X-OR) y la suma esa se pone a la entrada del flip flop de más a la izquierda. La señal que sale del flip-flop de más a la derecha es el bit que se usa para encriptar.  
+
+La llave es el estado inicial, es decir lo que tiene cada flip flop almacenado al comienzo (esto se lo carga por ejemplo cuando se prende el equipo o cuando se inicializa/resetea el circuito). Si hay $n$ flip flops, hay $2^n-1$ llaves (porque la llave de todos ceros siempre da cero y no sirve). Y una vez puesta la llave (seed) el circuito pasa por a lo sumo $2^n-1$ estados antes de volver a repetir el estado inicial.
+
+Vimos dos ejemplos, ambos con 3 flip flops, el primero con una sola X-OR y que pasaba por los 7 estados, y otro con 2 X-OR y que para cierto estado inicial pasaba solo por dos estados y para otro estado inicial pasaba por 4 estados (cuanto más estados, más larga es la tira de bits que sale para encriptar antes de que se vuelva a repetir).
+
+Luego vimos que si teníamos un circuito con $n$ flip-flops, se le asigna un polinomio $P(X)$ de grado $n$ en $F_2[X]$, donde los coeficientes $p_i$ eran 1 o 0, según la salida del flip-flop $i-esimo$ se X-OReaba para el feedback. (Y viceversa, un polinomio de este estilo dice cómo construir un LFSR).
+
+También observamos que la evolución del sistema, o sea como van saliendo los bits, se lo puede representar como una matriz $A$ multiplicada por un vector columna $v=(s_1,s_2,s_3,...,s_n)$ con los estados. Al hacer  $Av = (s_2,s_3,...,s_n,s_{n+1})$,  $A^2v =A(s_2,s_3,...,s_n,s_{n+1})=(s_3,s_4, ...,s_{n+1},s_{n=2})$. 
+
+O sea por "arriba" sale el bit que sirve para encriptar, y por "abajo" entra el nuevo bit que genera el dispositivo.
+
+Vimos que la matriz $A$ se la llama matriz compañera del polinomio $P(X)$ (*companion matrix*). Es una matriz que aparece en muchas instancias en matemática.
+
+Dijimos que el polinomio característico de $A$ es $P(X)$, y el polinomio minimal también es $P(X)$. (Esto es fácil de justificar, pero no lo hicimos).
+
+También recordamos que el polinomio característico es el que se usa para encontrar los autovalores, o sea $det(X.I_n - A)$, donde $I_n$ es la matriz identidad de $n\times n$. Recordamos que vale el teorema de Hamilton-Cayley que dice que el polinomio característico anula a la matriz. También recordamos que el polinomio minimal de una matriz A es el polinomio mónico de menor grado que anula a la matriz A. Y por algoritmo de Euclides, debe dividir al polinomio característico.
+
+Vimos que :
+
+a) que la matriz $A$ sea inversible es lo mismo que decir que la salida del último flip-flop del LFSR se usa para hacer X-OR para el Feedback a la entrada. 
+
+b) que si la salida del último flip-flop NO se usa para alimentar la entrada, se lo puede quitar del circuito sin que cambie el keystream (ya que el único efecto que haría es demorar la salida en un tick más del reloj al inicializar).
+
+La pregunta natrual es como elegir el polinomio, y el estado inicial de modo que la salida del LFSR sea lo mas larga posbile.
+
+Lo primero que observamos es que idealmente esto no deberia depender del estado inicial, ya que de ser así, habría que tener un procedimieto preliminar que elija los estados iniciales. Por fortuna la teoria de cuerpos finitos resuelve todo esto:
+
+1) si el polinomio es irreducible, cualquier estado inicial (salvo el cero) tiene el mismo periodo (o sea se repite despues de $k$ veces, con el mismo $k$ independiente del estado inicial).
+
+2) Vimos (sin demostrar) que $F_q^*$, las unidades del cuerpo finito $F_q$ con $q=p^n$,  forman un grupo cíclico, de tamaño $q-1$  y por ende tiene $\varphi(q-1)$ generadores, donde $\varphi$ es la función fi de Euler. Los generadores de $(F_q)^*$ se llaman elementos primitivos. Si $a$ es un elemento primitivo de $(F_q)^*$, el único polinomio mónico irreducible en $F_p[X]$, que se anula en $a$, se llama polinomio primitivo. Los polinomios primitivos son de grado $n$, y por ende hay $\frac{\varphi(q-1)}{n}$ polinomios primitivos, o sea, un montón. Los polinomios primitivos son irreducibles, pero hay irreducibles que no son primitivos. 
+
+Si $f$ es primitivo de grado $n$, entonces  $F_2[X]/f$ es el cuerpo finito de $2^n$ elementos. Recordar que $X$ es la raiz de $f$ en el cuerpo $F_2[X]/f$. Si $f$ es primitivo, esto dice que $X$ genera $F_2[X]/f$, o sea todos los polinomios de grado menor a $n$ son potencias de $X$. A partir de esta observación, es un paso más ver que si $A$ es la matriz compañera de $f$, entonces $ord(A)=2^n-1$. Eso significa que los polinomios primitivos dan LFSR de orden máximo.
+
+En resumen:
+3) Los LFSR que pasan por los $2^n-1$ estados son los que se construyen usando polinomios primitivos de grado $n$. 
+
+ Es realmente una linda aplicación de cosas que vimos las clases pasadas de cuerpos finitos y polinómios. Al final del día, resulta que se pueden construír con $n$ flip flops muchos LFSR de periodo máximo $2^n-1$, y usando pocas X-OR. Además todo seed, (estado inicial) da período máximo.
+
+Lo de LFSR se puede leer en el capítulo 6.2 del libro de Knospe, (aunque Knospe hace la matriz al revés y saca los bits por abajo, y los bits nuevos los mete por arriba) y en el capítulo 2.3 del libro de Paar.
+Acá les paso a modo de ejemplo el link a un paper con una tabla de polinomios primitivos con pocos 1, o sea para diseñar circuitos con pocos flip flops. Esta tabla la hizo un ingeniero de Hewlett Packard, Gadiel Serioussi, bastante conocido.
+
+https://shiftleft.com/mirrors/www.hpl.hp.com/techreports/98/HPL-98-135.pdf
+
+Quizá no enfaticé lo suficiente que los LFSR apuntan a la idea que venimos discutiendo desde la clase pasada,  de construir PRNG (pseudo random number generators) para encriptar con stream ciphers, ya que a partir de una llave (seed) chica, se obtiene un keystream muy largo.
+
+AL final de la clase mencionamos que que debido al carácter lineal del dispositivo (que en términos matemáticos dice que la salida se obtiene de hacer la matriz $A$ por el seed) los LFSR no son criptográficamente seguros, ya que si usan $m$ flips-flops, con conocer $2m$ bits consecutivos de salida se puede armar un sistema lineal de $m$ ecuaciones con $m$ incógnitas que permite encontrar la matriz $A$,  y por ende el circuito del dispositivo. Además, conocidos  $A$ y $m$ bits consecutivos de la salida, se puede predecir todo lo que saldrá del LFSR (o sea el keystream) y todo lo que salió antes invirtiendo A.
+
+Hay un algoritmo, de Berlekam-Massey que permite resolver esto (o sea hallar $A$) más rápido que eliminación Gaussiana, que ya de por sí es rápida. 
+La observación a los dos párrafos anteriores es que uno puede encontrar la matriz $A$ a partir de $2m$ bits de salida del dispositivo LFSR, o sea $2m$ bits del keystream, (que no es lo mismo que $2m$ bits consecutivos del ciphertext, ya que este último se obtiene a partir de X-OR el mensaje con el keystream). Pero eso típicamente no es problema, porque usualmente se conocen o se pueden adivinar los primeros pocos bits de un mensaje, por ejemplo por ser un encabezado, la fecha del día, etc, como ocurría con la maquina Enigma. A partir de adivinar esos primeros $2m$ bits del mensaje, se hace X-OR con el ciphertext y se tienen los $2m$ primeros bits del keystream.
+
