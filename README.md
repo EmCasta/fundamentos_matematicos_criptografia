@@ -30,7 +30,7 @@ Luego para correr un archivo de extensión `.sage` hice un pequeño script, `sag
     ```bash
     ./sage-cli <nombre-archivo>
     ```
-Por supuesto, es necesario tener instalados Docker y bash (y preferentemente correr Linux nativo).
+Por supuesto, es necesario tener instalados Docker y bash.
 
 ## Resumen de cada clase
 ### Clase 1
@@ -308,11 +308,12 @@ Lo primero que observamos es que idealmente esto no deberia depender del estado 
 
 1) si el polinomio es irreducible, cualquier estado inicial (salvo el cero) tiene el mismo periodo (o sea se repite despues de $k$ veces, con el mismo $k$ independiente del estado inicial).
 
-2) Vimos (sin demostrar) que $F_q^*$, las unidades del cuerpo finito $F_q$ con $q=p^n$,  forman un grupo cíclico, de tamaño $q-1$  y por ende tiene $\varphi(q-1)$ generadores, donde $\varphi$ es la función fi de Euler. Los generadores de $(F_q)^*$ se llaman elementos primitivos. Si $a$ es un elemento primitivo de $(F_q)^*$, el único polinomio mónico irreducible en $F_p[X]$, que se anula en $a$, se llama polinomio primitivo. Los polinomios primitivos son de grado $n$, y por ende hay $\frac{\varphi(q-1)}{n}$ polinomios primitivos, o sea, un montón. Los polinomios primitivos son irreducibles, pero hay irreducibles que no son primitivos. 
+2) Vimos (sin demostrar) que $\mathcal{U}(F_q)$, las unidades del cuerpo finito $F_q$ con $q=p^n$,  forman un grupo cíclico, de tamaño $q-1$  y por ende tiene $\varphi(q-1)$ generadores, donde $\varphi$ es la función fi de Euler. Los generadores de $(F_q)^*$ se llaman elementos primitivos. Si $a$ es un elemento primitivo de $(F_q)^*$, el único polinomio mónico irreducible en $F_p[X]$, que se anula en $a$, se llama polinomio primitivo. Los polinomios primitivos son de grado $n$, y por ende hay $\frac{\varphi(q-1)}{n}$ polinomios primitivos, o sea, un montón. Los polinomios primitivos son irreducibles, pero hay irreducibles que no son primitivos. 
 
 Si $f$ es primitivo de grado $n$, entonces  $F_2[X]/f$ es el cuerpo finito de $2^n$ elementos. Recordar que $X$ es la raiz de $f$ en el cuerpo $F_2[X]/f$. Si $f$ es primitivo, esto dice que $X$ genera $F_2[X]/f$, o sea todos los polinomios de grado menor a $n$ son potencias de $X$. A partir de esta observación, es un paso más ver que si $A$ es la matriz compañera de $f$, entonces $ord(A)=2^n-1$. Eso significa que los polinomios primitivos dan LFSR de orden máximo.
 
 En resumen:
+
 3) Los LFSR que pasan por los $2^n-1$ estados son los que se construyen usando polinomios primitivos de grado $n$. 
 
  Es realmente una linda aplicación de cosas que vimos las clases pasadas de cuerpos finitos y polinómios. Al final del día, resulta que se pueden construír con $n$ flip flops muchos LFSR de periodo máximo $2^n-1$, y usando pocas X-OR. Además todo seed, (estado inicial) da período máximo.
