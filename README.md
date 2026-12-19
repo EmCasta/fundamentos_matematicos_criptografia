@@ -18,12 +18,6 @@ La estructura del repositorio es:
 ├── material-util --> tablas de polinomios y papers
 ├── parciales --> parciales viejos tomados
 ├── resoluciones-guias --> resoluciones de algunos (pocos) ejercicios
-│   ├── guia-1
-│   ├── guia-2
-│   │   ├── ej-10
-│   │   └── ej-9
-│   └── guia-4
-│       └── ej-3
 └── utils --> scripts con algoritmos utiles
 ```
 
