@@ -1,6 +1,0 @@
-#!/bin/bash
-
-# Comando para buildear la imagen de sage en un contenedor de Docker
-# Correr en el mismo directorio donde se encuentra el Dockerfile
-
-docker build -t sage .
