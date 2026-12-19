@@ -6,8 +6,6 @@ La materia consta de un parcialito opcional y un final obligatorio. El parcialit
 
 Como no es necesario rendir el parcialito para aprobar la cursada, se exige un 75% de asistencia a las clases (presenciales en Paseo Colón).
 
-En general es una materia bastante tranquila, aunque recomiendo ir manteniendo al día los temas teóricos para entender los contenidos clase a clase, ya que si no se está al día es fácil perderse. También recomiendo leer la bibliografía que propone el profe, es muy buena y él saca ejercicios de ahí (especialmente recomiendo el Knospe y el Paar).
-
 ## Contenido del repositorio
 La estructura del repositorio es:
 ```
@@ -46,4 +44,4 @@ Realmente los dos libros más útiles en mi opinión son el Paar y el Knospe. Lo
 2. Subir los archivos
 3. Crear un PR (indicando número de cuatri y año)
 
-Se aceptan bibliografía, prácticas y exámenes tomados.
+Si encontrás algún error, abrir un issue.
