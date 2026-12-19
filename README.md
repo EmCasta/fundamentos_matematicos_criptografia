@@ -41,9 +41,7 @@ Los libros que agregué hasta ahora:
 - Handbook of Applied Cryptography. Alfred J. Menezes, Paul C. van Oorschot, Scott A. Vanstone
 - Cracking Codes With Python. Al Sweigart
 
-Realmente los dos libros más útiles en mi opinión son el Paar y el Knospe. Los demás son muy buenos para complementar (el Krick para la parte matemática, el Katz-Lindell para algunas demostraciones), pero no tan necesarios.
-
-El profesor recomienda mucho el Aumasson, yo creo que es un muy buen resumen de lo visto pero que no es tan profundo en ciertos temas. Sirve más que nada para terminar de cerrar los conceptos, no es tan matemático.
+Realmente los dos libros más útiles en mi opinión son el Paar y el Knospe. Los demás son muy buenos para complementar (el Krick para la parte matemática, el Katz-Lindell para algunas demostraciones, el Aumasson para cerrar conceptos).
 
 ## Videos
 - Paar tiene este [canal de Youtube](https://www.youtube.com/@introductiontocryptography4223/videos) en el cual explica prácticamente todo su libro.
